@@ -8,6 +8,7 @@ from core.data_loader import load_and_process_data
 from pages.term_deposits import render_term_deposits_page
 from pages.sight_deposits import render_sight_deposits_page
 from pages.general_deposits import render_general_deposits_page
+from pages.trend_analysis import render_trend_analysis_page
 
 
 def configure_application():
@@ -56,10 +57,11 @@ def main():
     
     dataset = get_data()
     
-    tab1, tab2, tab3 = st.tabs([
+    tab1, tab2, tab3, tab4 = st.tabs([
         "DEPÓSITOS A TÉRMINO",
         "DEPÓSITOS A VISTA",
-        "DEPÓSITOS EN GENERAL"
+        "DEPÓSITOS EN GENERAL",
+        "ANÁLISIS DE TENDENCIAS"
     ])
     
     with tab1:
@@ -70,6 +72,9 @@ def main():
     
     with tab3:
         render_general_deposits_page(dataset)
+    
+    with tab4:
+        render_trend_analysis_page(dataset)
     
     display_footer()
 
